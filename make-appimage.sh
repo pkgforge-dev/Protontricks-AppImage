@@ -13,6 +13,7 @@ export DESKTOP=/usr/share/applications/protontricks.desktop
 export DEPLOY_PYTHON=1
 export DEPLOY_OPENGL=1
 export DEPLOY_VULKAN=1
+export ANYLINUX_INTERCEPT_EXECVE_PATHS='${XDG_DATA_HOME:-$HOME/.local/share}:$HOME/.steam'
 
 # Deploy dependencies
 quick-sharun \
@@ -29,10 +30,6 @@ quick-sharun \
 	/usr/lib/libimagequant.so*
 
 echo 'unset VK_DRIVER_FILES' >> ./AppDir/.env
-
-cc -shared -fPIC -O2 -o ./AppDir/lib/execve-sharun-hack.so execve-sharun-hack.c -ldl
-echo 'execve-sharun-hack.so' >> ./AppDir/.preload
-echo 'export ANYLINUX_EXECVE_WRAP_PATHS="$DATADIR:$HOME/.steam"' >> ./AppDir/bin/execve-wrap-path.hook
 
 # Additional changes can be done in between here
 
